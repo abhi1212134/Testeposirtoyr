@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enquire Now | Regional College of Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Brand colours taken from the RCM-branded Salesforce site, not verified against rcm.ac.in. Change here if needed. */
+    --navy: #0a2647;
+    --maroon: #932c5a;
+    --maroon-dark: #7a2249;
+    --ink: #1e293b;
+    --muted: #475569;
+    --line: #d9dee7;
+    --bg: #f6f7fb;
+    --ok: #1b7f4b;
+    --err: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Inter', Arial, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.5; }
+  .topbar { background: var(--navy); color: #fff; }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; max-width: 1040px; margin: 0 auto; }
+  .topbar img { height: 46px; width: auto; display: block; }
+  .topbar a { color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; white-space: nowrap; }
+  .strip { background: var(--maroon); color: #fff; text-align: center; font-size: 13px; font-weight: 600; letter-spacing: .08em; padding: 7px 12px; }
+  main { max-width: 1040px; margin: 0 auto; padding: 28px 20px 48px; display: grid; grid-template-columns: 1fr; gap: 28px; }
+  @media (min-width: 900px) { main { grid-template-columns: 5fr 7fr; align-items: start; } }
+  .intro h1 { color: var(--navy); font-size: 30px; line-height: 1.2; margin: 6px 0 12px; }
+  .intro p { color: var(--muted); margin: 0 0 14px; }
+  .intro ul { list-style: none; padding: 0; margin: 18px 0 0; }
+  .intro li { padding-left: 28px; position: relative; margin-bottom: 10px; color: var(--ink); }
+  .intro li::before { content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--maroon); }
+  .intro li::after { content: ""; position: absolute; left: 5px; top: 8px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .card { background: #fff; border-radius: 14px; box-shadow: 0 6px 24px rgba(10, 38, 71, .10); padding: 26px; border-top: 5px solid var(--maroon); }
+  .card h2 { margin: 0 0 4px; color: var(--navy); font-size: 22px; }
+  .card .sub { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 600px) { .grid { grid-template-columns: 1fr 1fr; } .full { grid-column: 1 / -1; } }
+  label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--navy); }
+  label .req { color: var(--maroon); }
+  input[type=text], input[type=email], input[type=tel], select, textarea {
+    width: 100%; font: inherit; font-size: 15px; color: var(--ink); background: #fff;
+    border: 1px solid var(--line); border-radius: 8px; padding: 11px 12px; transition: border-color .15s, box-shadow .15s;
+  }
+  textarea { min-height: 92px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--maroon); box-shadow: 0 0 0 3px rgba(147, 44, 90, .18); }
+  .field-error { color: var(--err); font-size: 12.5px; margin-top: 5px; min-height: 0; }
+  input.invalid, select.invalid { border-color: var(--err); }
+  .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--muted); }
+  .consent input { margin-top: 3px; accent-color: var(--maroon); }
+  button { font: inherit; font-weight: 700; font-size: 16px; color: #fff; background: var(--maroon); border: 0; border-radius: 8px; padding: 13px 22px; width: 100%; cursor: pointer; transition: background .15s; }
+  button:hover { background: var(--maroon-dark); }
+  button:disabled { opacity: .65; cursor: default; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .status { margin-top: 14px; font-size: 14px; }
+  .success { display: none; text-align: center; padding: 24px 8px; }
+  .success h2 { color: var(--ok); }
+  .success p { color: var(--muted); }
+  .footnote { margin-top: 14px; font-size: 12px; color: var(--muted); }
+  footer { text-align: center; font-size: 12.5px; color: var(--muted); padding: 0 20px 28px; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a href="https://rcm.ac.in/" aria-label="Regional College of Management home">
+      <img src="https://rcm.ac.in/wp-content/uploads/2024/03/rcmlogo-white.png" alt="Regional College of Management">
+    </a>
+    <a href="tel:+919090080801">Call Us: +91 90900 80801</a>
+  </div>
+</header>
+<div class="strip">ADMISSION OPEN</div>
+
+<main>
+  <section class="intro">
+    <h1>Start your journey at RCM</h1>
+    <p>Tell us a little about yourself and the programme you are interested in. Our admissions team will get in touch with you.</p>
+    <ul>
+      <li>Guidance on programmes, eligibility and the admission process</li>
+      <li>Answers on fees, scholarships and campus life</li>
+      <li>A call or message from a counsellor at a time that suits you</li>
+    </ul>
+  </section>
+
+  <section class="card" id="card">
+    <div id="formWrap">
+      <h2>Enquire Now</h2>
+      <p class="sub">Fields marked <span style="color:var(--maroon)">*</span> are required.</p>
+
+      <!-- Salesforce Web-to-Lead. Target and settings are filled in by the script below. -->
+      <form id="enquiryForm" method="POST" target="sf_response" novalidate>
+        <input type="hidden" name="oid" id="oid">
+        <input type="hidden" name="retURL" id="retURL">
+        <input type="hidden" name="recordType" id="recordType">
+        <input type="hidden" name="lead_source" id="lead_source">
+        <input type="hidden" name="first_name" id="first_name">
+        <input type="hidden" name="last_name" id="last_name">
+        <input type="hidden" name="description" id="description">
+        <!-- Lead custom fields (ids are the same in the sandbox and production orgs) -->
+        <input type="hidden" name="00NOX00000A349R" id="area">
+        <input type="hidden" name="00NOX00000AEDEA" id="utm_campaign">
+        <input type="hidden" name="00NOX00000AEDEB" id="utm_medium">
+        <input type="hidden" name="00NOX00000BN4fh" id="page_url">
+
+        <div class="hp" aria-hidden="true">
+          <label for="website">Leave this field empty</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="grid">
+          <div class="full">
+            <label for="fullName">Full name <span class="req">*</span></label>
+            <input type="text" id="fullName" autocomplete="name" required maxlength="120">
+            <div class="field-error" data-for="fullName"></div>
+          </div>
+          <div>
+            <label for="email">Email <span class="req">*</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" required maxlength="80">
+            <div class="field-error" data-for="email"></div>
+          </div>
+          <div>
+            <label for="mobile">Mobile number <span class="req">*</span></label>
+            <input type="tel" id="mobile" name="mobile" autocomplete="tel-national" inputmode="numeric" placeholder="10-digit mobile" required maxlength="15">
+            <div class="field-error" data-for="mobile"></div>
+          </div>
+          <div class="full">
+            <label for="programme">Programme you are interested in <span class="req">*</span></label>
+            <select id="programme" name="00NOX00000A349v" required>
+              <option value="">Select a programme</option>
+              <option value="Bachelors in Business Administration" data-area="Bachelors Program">BBA+ - Bachelor of Business Administration</option>
+              <option value="Bachelors in Computer Applications" data-area="Bachelors Program">BCA+ - Bachelor of Computer Applications</option>
+              <option value="Masters in Business Administration" data-area="Masters Program">MBA+ - Master of Business Administration</option>
+              <option value="Masters in Computer Applications" data-area="Masters Program">MCA+ - Master of Computer Applications</option>
+              <option value="Post Graduate Diploma in Management" data-area="Masters Program">PGDM+ - Post Graduate Diploma in Management</option>
+              <option value="Masters in Tourism Administration" data-area="Masters Program">MATA+ - Master in Tourism Administration</option>
+              <option value="To Be Decided" data-area="To Be Decided">I am not sure yet</option>
+            </select>
+            <div class="field-error" data-for="programme"></div>
+          </div>
+          <div>
+            <label for="qualification">Current qualification</label>
+            <select id="qualification" name="00NOX00000A349U">
+              <option value="">Select</option>
+              <option value="10+2">10+2</option>
+              <option value="Graduate">Graduate</option>
+              <option value="Post-Graduate">Post-Graduate</option>
+            </select>
+          </div>
+          <div>
+            <label for="city">City</label>
+            <input type="text" id="city" name="city" autocomplete="address-level2" maxlength="40">
+          </div>
+          <div class="full">
+            <label for="channel">Best way to reach you</label>
+            <select id="channel" name="00NOX00000A349j">
+              <option value="">No preference</option>
+              <option value="Call">Call</option>
+              <option value="Whatsapp">WhatsApp</option>
+              <option value="SMS">SMS</option>
+              <option value="Email">Email</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="message">Your question (optional)</label>
+            <textarea id="message" maxlength="1000"></textarea>
+          </div>
+          <div class="full">
+            <label class="consent" for="consent" style="font-weight:400">
+              <input type="checkbox" id="consent" required>
+              <span>I agree to be contacted by Regional College of Management about my enquiry by call, WhatsApp, SMS or email. <span class="req" style="color:var(--maroon)">*</span></span>
+            </label>
+            <div class="field-error" data-for="consent"></div>
+          </div>
+          <div class="full">
+            <button type="submit" id="submitBtn">Submit Enquiry</button>
+            <div class="status" id="status" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </form>
+      <p class="footnote">We use your details only to respond to your enquiry.</p>
+    </div>
+
+    <div class="success" id="success" role="status" aria-live="polite">
+      <h2>Thank you!</h2>
+      <p>We have received your enquiry. A member of our admissions team will contact you soon.</p>
+      <p>You can also call us on <a href="tel:+919090080801">+91 90900 80801</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>&copy; Regional College of Management</footer>
+
+<iframe name="sf_response" id="sf_response" title="Submission response" style="display:none" tabindex="-1"></iframe>
+
+<script>
+(function () {
+  'use strict';
+
+  // ---------------------------------------------------------------------------
+  // CONFIGURATION: change ENVIRONMENT to 'production' before publishing live.
+  // ---------------------------------------------------------------------------
+  var ENVIRONMENT = 'sandbox';
+  var CONFIG = {
+    sandbox: {
+      // Org id of the RCM Temp SB sandbox. Sandbox forms post to test.salesforce.com.
+      oid: '00DC4000005v2ob',
+      action: 'https://test.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8',
+      recordTypeId: '012OX000001iWmn' // Lead record type "B2C" (sandbox)
+    },
+    production: {
+      oid: '00DdN00000pCs2T',
+      action: 'https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8',
+      recordTypeId: '012OX000001iWmn' // Lead record type "B2C": CONFIRM this id in production before going live
+    }
+  };
+  var LEAD_SOURCE = 'Website';
+  // ---------------------------------------------------------------------------
+
+  var cfg = CONFIG[ENVIRONMENT];
+  var form = document.getElementById('enquiryForm');
+  var frame = document.getElementById('sf_response');
+  var btn = document.getElementById('submitBtn');
+  var statusEl = document.getElementById('status');
+  var submitted = false;
+
+  form.action = cfg.action;
+  document.getElementById('oid').value = cfg.oid;
+  document.getElementById('retURL').value = 'https://rcm.ac.in/';
+  document.getElementById('recordType').value = cfg.recordTypeId;
+  document.getElementById('lead_source').value = LEAD_SOURCE;
+
+  // Tracking: where the visitor came from.
+  var params = new URLSearchParams(window.location.search);
+  document.getElementById('utm_campaign').value = (params.get('utm_campaign') || '').slice(0, 255);
+  document.getElementById('utm_medium').value = (params.get('utm_medium') || params.get('utm_source') || '').slice(0, 255);
+  document.getElementById('page_url').value = window.location.href.slice(0, 255);
+
+  // Programme chooses the lead's "Area of interest" automatically.
+  var programme = document.getElementById('programme');
+  programme.addEventListener('change', function () {
+    var opt = programme.options[programme.selectedIndex];
+    document.getElementById('area').value = opt ? (opt.getAttribute('data-area') || '') : '';
+  });
+
+  // Salesforce needs a last name: "Asha Kumari Das" -> first "Asha Kumari", last "Das"; one word -> last name only.
+  function splitName(full) {
+    var t = full.trim().split(/\s+/);
+    if (t.length === 1) { return { first: '', last: t[0] }; }
+    var last = t.pop();
+    return { first: t.join(' '), last: last };
+  }
+
+  function setError(id, message) {
+    var el = form.querySelector('[data-for="' + id + '"]');
+    var input = document.getElementById(id);
+    if (el) { el.textContent = message || ''; }
+    if (input) { input.classList.toggle('invalid', !!message); }
+  }
+
+  function validate() {
+    var ok = true;
+    var name = document.getElementById('fullName').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var mobile = document.getElementById('mobile').value.replace(/[\s-]/g, '');
+    setError('fullName', name ? '' : 'Please enter your name.'); ok = ok && !!name;
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    setError('email', emailOk ? '' : 'Please enter a valid email address.'); ok = ok && emailOk;
+    var mobileOk = /^(\+?91)?[6-9]\d{9}$/.test(mobile);
+    setError('mobile', mobileOk ? '' : 'Please enter a valid 10-digit Indian mobile number.'); ok = ok && mobileOk;
+    var progOk = !!programme.value;
+    setError('programme', progOk ? '' : 'Please choose a programme.'); ok = ok && progOk;
+    var consentOk = document.getElementById('consent').checked;
+    setError('consent', consentOk ? '' : 'Please tick to let us contact you.'); ok = ok && consentOk;
+    return ok;
+  }
+
+  form.addEventListener('submit', function (e) {
+    // Honeypot: real visitors never fill this; pretend success to bots.
+    if (document.getElementById('website').value) {
+      e.preventDefault();
+      showSuccess();
+      return;
+    }
+    if (!validate()) {
+      e.preventDefault();
+      var firstBad = form.querySelector('.invalid, input[type=checkbox]:invalid');
+      if (firstBad) { firstBad.focus(); }
+      return;
+    }
+    // Salesforce needs a last name; split the single "Full name" box.
+    var name = splitName(document.getElementById('fullName').value);
+    document.getElementById('first_name').value = name.first;
+    document.getElementById('last_name').value = name.last;
+
+    var mobile = document.getElementById('mobile');
+    mobile.value = mobile.value.replace(/[\s-]/g, '').replace(/^\+?91(?=\d{10}$)/, '');
+    var message = document.getElementById('message').value.trim();
+    document.getElementById('description').value =
+      (message ? message + '\n\n' : '') + '[Consent to be contacted: Yes - given on the enquiry form ' + new Date().toISOString() + ']';
+
+    submitted = true;
+    btn.disabled = true;
+    btn.textContent = 'Submitting...';
+    statusEl.textContent = '';
+  });
+
+  // The response from Salesforce loads in the hidden frame; when it does, we show the thank-you message.
+  frame.addEventListener('load', function () {
+    if (submitted) { showSuccess(); }
+  });
+
+  function showSuccess() {
+    document.getElementById('formWrap').style.display = 'none';
+    document.getElementById('success').style.display = 'block';
+    document.getElementById('card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+})();
+</script>
+</body>
+</html>

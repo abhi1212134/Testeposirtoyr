@@ -6,7 +6,8 @@ import { openOrgAsRunUser } from './salesforce';
 
 // Imports a CSV of new Leads with the Data Import Wizard (Setup > Data Import Wizard).
 // The wizard runs in an iframe, so every step goes through that frame.
-export async function importLeadsWithWizard(page: Page, csvPath: string): Promise<void> {
+export async function importLeadsWithWizard(page: Page, csvPath: string, extraMappings: Record<string, string> = {}): Promise<void> {
+    await page.setViewportSize({ width: 1280, height: 1000 }); // the mapping dialog's buttons sit below the default 720px viewport
     await openOrgAsRunUser(page, '/lightning/setup/DataManagementDataImporter/home');
     const landing = () => page.frames().find((f) => f.url().includes('/ui/setup/dataimporter/'));
     await expect.poll(() => landing() !== undefined, { timeout: 60_000 }).toBe(true);
@@ -22,8 +23,18 @@ export async function importLeadsWithWizard(page: Page, csvPath: string): Promis
     await wizard().locator('input[type=file]').first().setInputFiles(path.resolve(csvPath));
     await wizard().getByText('Next', { exact: true }).last().click();
 
-    // Edit mapping: the headers match the field labels, so the wizard maps them itself.
+    // Edit mapping: most headers match a field label, so the wizard maps them itself.
+    // A header it can't match (for example 'Connection Result') is mapped by hand: { 'CSV header': 'Field label' }.
     await expect(wizard().getByText('Edit Field Mapping: Leads')).toBeVisible({ timeout: 60_000 });
+    for (const [header, field] of Object.entries(extraMappings)) {
+        await wizard().locator('tr', { hasText: header }).getByText('Map', { exact: true }).click();
+        await wizard().getByPlaceholder('Find field').pressSequentially(field, { delay: 40 });
+        const choice = wizard().locator('.fieldAutoCompleteContainer').getByText(field, { exact: true });
+        await expect(choice, `the Data Import Wizard does not offer the field '${field}' for mapping`).toHaveCount(1, { timeout: 10_000 });
+        await choice.click();
+        await wizard().getByText('Map', { exact: true }).last().click(); // the dialog's green Map button, after the row's Map link
+        await expect(wizard().locator('tr', { hasText: header }).getByText(field, { exact: true })).toBeVisible();
+    }
     await wizard().getByText('Next', { exact: true }).last().click();
 
     // Start import.
