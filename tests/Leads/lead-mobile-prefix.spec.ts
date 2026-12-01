@@ -18,7 +18,7 @@ test('B2C lead mobile is stored starting with +91', { tag: '@org' }, async ({ pa
     await expect(page).toHaveURL(/\/lightning\/o\/Lead\//, { timeout: 30_000 });
 
     // 2. Click New, choose record type B2C and click Next.
-    await page.getByRole('button', { name: 'New' }).or(page.getByRole('link', { name: 'New' })).first().click();
+    await page.getByRole('button', { name: 'New', exact: true }).or(page.getByRole('link', { name: 'New', exact: true })).first().click();
     const chooser = page.getByRole('dialog');
     await chooser.getByText('B2C', { exact: true }).click();
     await chooser.getByRole('button', { name: 'Next' }).click();
