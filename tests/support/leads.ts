@@ -10,8 +10,13 @@ import { openOrgAsRunUser } from './salesforce';
 export async function openNewB2CLeadForm(page: Page): Promise<void> {
     await openOrgAsRunUser(page, '/lightning/page/home');
     await page.getByRole('button', { name: 'App Launcher' }).click();
-    await page.getByPlaceholder('Search apps and items...').fill('Leads');
-    await page.getByRole('option', { name: 'Leads', exact: true }).or(page.getByRole('link', { name: 'Leads', exact: true })).first().click();
+    // The launcher can swallow text typed while it is still loading, so type again until Leads is listed.
+    const leads = page.getByRole('option', { name: 'Leads', exact: true }).or(page.getByRole('link', { name: 'Leads', exact: true })).first();
+    await expect(async () => {
+        await page.getByPlaceholder('Search apps and items...').fill('Leads');
+        await expect(leads).toBeVisible({ timeout: 4_000 });
+    }).toPass({ timeout: 40_000 });
+    await leads.click();
     await expect(page).toHaveURL(/\/lightning\/o\/Lead\//, { timeout: 30_000 });
 
     await page.getByRole('button', { name: 'New', exact: true }).or(page.getByRole('link', { name: 'New', exact: true })).first().click();
