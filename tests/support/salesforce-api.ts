@@ -47,3 +47,8 @@ export async function updateRecord(sobject: string, id: string, fields: Record<s
 export async function deleteRecord(sobject: string, id: string): Promise<void> {
     await call(`/sobjects/${sobject}/${id}`, { method: 'DELETE' });
 }
+
+export async function createRecord(sobject: string, fields: Record<string, unknown>): Promise<string> {
+    const body = (await (await call(`/sobjects/${sobject}`, { method: 'POST', body: JSON.stringify(fields) })).json()) as { id: string };
+    return body.id;
+}
